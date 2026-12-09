@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#17253a">
+  <meta name="description" content="Manófalvi Rejtélyosztály – 007. ügy: titkos nyomozói terminál">
+  <title>Manófalvi Rejtélyosztály | 007. ügy</title>
+  <style>
+    :root{font-family:Georgia,'Times New Roman',serif;color:#f5eace;background:#101b2c;font-synthesis:none}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 50% 0%,#334663 0%,#1d2c43 40%,#101b2c 100%);display:flex;justify-content:center;align-items:center;padding:24px 12px}
+    .panel{position:relative;width:min(100%,440px);padding:30px 22px 24px;background:linear-gradient(145deg,#263953,#18283e);border:3px solid #b59150;outline:1px solid #584524;outline-offset:4px;border-radius:20px;box-shadow:0 20px 65px #050c16a8, inset 0 0 50px #0e1a31aa;text-align:center}
+    .panel:before,.panel:after{content:'✦';position:absolute;top:13px;color:#b59150;font-size:20px}.panel:before{left:16px}.panel:after{right:16px}
+    .emblem{font-size:45px;margin:2px 0 12px;filter:drop-shadow(0 3px 4px #0b1321)}
+    .eyebrow{font-family:Arial,sans-serif;font-size:12px;letter-spacing:2px;font-weight:700;color:#e3c88a;margin:0 0 9px}
+    h1{font-size:clamp(24px,6vw,32px);line-height:1.13;color:#f8e9be;margin:0;text-shadow:0 2px #604d31}
+    h2{color:#d8b979;font-size:17px;font-weight:400;letter-spacing:1px;margin:10px 0 21px}
+    .rule{height:1px;background:linear-gradient(90deg,transparent,#9c7d43,transparent);margin:18px 0}
+    p{font-size:16px;line-height:1.5;margin:0 0 12px}
+    .sub{color:#ced2d6;font-size:14px}
+    .display{display:flex;gap:10px;justify-content:center;margin:20px auto 19px}
+    .digit{width:53px;height:60px;background:#0d192b;border:1px solid #aa8d55;border-radius:8px;display:grid;place-items:center;font:700 29px Arial,sans-serif;color:#f5e2a2;box-shadow:inset 0 3px 9px #0007}
+    .keypad{display:grid;grid-template-columns:repeat(3,minmax(0,82px));justify-content:center;gap:11px}
+    button{touch-action:manipulation;cursor:pointer}
+    .key{height:58px;background:linear-gradient(#3d526e,#2a3e59);border:1px solid #8590a0;border-radius:10px;color:#f4e7c8;font:700 25px Arial,sans-serif;box-shadow:0 3px 0 #111e30}
+    .key:active{transform:translateY(2px);box-shadow:0 1px 0 #111e30}.key:focus-visible,.unlock:focus-visible{outline:3px solid #f0d384;outline-offset:3px}
+    .key.action{font-size:18px;background:linear-gradient(#52637b,#35475f)}
+    .unlock{display:block;width:min(100%,268px);margin:20px auto 0;padding:16px;border:1px solid #f1d89b;border-radius:9px;background:linear-gradient(#e9c985,#ac823e);color:#182337;font:700 15px Arial,sans-serif;letter-spacing:.5px;box-shadow:0 4px 0 #684a25}
+    .unlock:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}.unlock:not(:disabled):active{transform:translateY(2px);box-shadow:0 2px 0 #684a25}
+    .status{min-height:25px;margin:13px 0 0;color:#ffb6a7;font:14px Arial,sans-serif}
+    .open{display:none;animation:appear .5s ease}
+    .open .stamp{font-size:48px;margin:10px}
+    .letter{background:#f3e7cb;color:#273042;border:2px solid #b79156;border-radius:6px;padding:24px 19px;margin:16px 0;box-shadow:inset 0 0 25px #caa9766b;text-align:left}
+    .letter h3{text-align:center;font-size:22px;margin:0 0 17px;color:#594224}
+    .letter p{font-size:17px;line-height:1.65}
+    .signature{text-align:right;font-style:italic;margin-top:22px!important}
+    .footer{font:12px Arial,sans-serif;color:#aab8ca;margin-top:17px}
+    @keyframes appear{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+  </style>
+</head>
+<body>
+  <main class="panel">
+    <div class="emblem" aria-hidden="true">⚙️ 🔐</div>
+    <p class="eyebrow">MANÓFALVI REJTÉLYOSZTÁLY</p>
+    <h1>007. ÜGY</h1>
+    <h2>TITKOS NYOMOZÓI TERMINÁL</h2>
+    <div class="rule"></div>
+
+    <section id="locked" aria-label="Titkos számzár">
+      <p><strong>2026. december 10.</strong></p>
+      <p class="sub">A nyomozati aktákban rejlő négyjegyű kód nyitja ezt a zárat.</p>
+      <div class="display" aria-label="Beírt kód">
+        <div class="digit">–</div><div class="digit">–</div><div class="digit">–</div><div class="digit">–</div>
+      </div>
+      <div class="keypad" aria-label="Számgombok">
+        <button class="key" type="button" data-number="1">1</button><button class="key" type="button" data-number="2">2</button><button class="key" type="button" data-number="3">3</button>
+        <button class="key" type="button" data-number="4">4</button><button class="key" type="button" data-number="5">5</button><button class="key" type="button" data-number="6">6</button>
+        <button class="key" type="button" data-number="7">7</button><button class="key" type="button" data-number="8">8</button><button class="key" type="button" data-number="9">9</button>
+        <button class="key action" type="button" id="clear" aria-label="Törlés">C</button><button class="key" type="button" data-number="0">0</button><button class="key action" type="button" id="back" aria-label="Utolsó szám törlése">⌫</button>
+      </div>
+      <button class="unlock" id="unlock" type="button" disabled>🔓 ZÁR KINYITÁSA</button>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="opened" class="open" aria-label="Feloldott üzenet">
+      <div class="stamp" aria-hidden="true">🔓</div>
+      <h2>A ZÁR KINYÍLT!</h2>
+      <div class="letter">
+        <h3>Szigorúan bizalmas!</h3>
+        <p>Kedves Bence és Ati!</p>
+        <p>Szép munka, nyomozók! A régi és a javított gép fogaskerekeit alaposan megvizsgáltátok, és sikerült megfejtenetek a titkos kódot.</p>
+        <p>Őrizzétek meg az eddig megszerzett bizonyítékokat! A 007-es ügy még korántsem ért véget.</p>
+        <p class="signature">Nagyszakállú Manó</p>
+      </div>
+    </section>
+    <div class="rule"></div>
+    <p class="footer">007. ügy · Kizárólag kijelölt nyomozóknak</p>
+  </main>
+<script>
+  // Játékos számzár. A kód a weboldal forrásában megtekinthető;
+  // ez nem valódi titkosítás vagy hozzáférés-védelem.
+  const secret = '3213';
+  let entered = '';
+  const slots = [...document.querySelectorAll('.digit')];
+  const status = document.getElementById('status');
+  const unlockButton = document.getElementById('unlock');
+  function update(){
+    slots.forEach((element,i)=>{element.textContent = entered[i] || '–'});
+    unlockButton.disabled = entered.length !== 4;
+  }
+  function addDigit(n){if(entered.length >= 4)return;entered += n;status.textContent='';update()}
+  document.querySelectorAll('[data-number]').forEach(button=>button.addEventListener('click',()=>addDigit(button.dataset.number)));
+  document.getElementById('clear').addEventListener('click',()=>{entered='';status.textContent='';update()});
+  document.getElementById('back').addEventListener('click',()=>{entered=entered.slice(0,-1);status.textContent='';update()});
+  unlockButton.addEventListener('click',()=>{
+    if(entered === secret){document.getElementById('locked').hidden=true;document.getElementById('opened').style.display='block';}
+    else{entered='';status.textContent='A kód hibás. A zár továbbra is zárva marad!';update()}
+  });
+  document.addEventListener('keydown',e=>{
+    if(document.getElementById('locked').hidden)return;
+    if(/^\d$/.test(e.key))addDigit(e.key);
+    else if(e.key==='Backspace'){entered=entered.slice(0,-1);status.textContent='';update()}
+    else if(e.key==='Escape'){entered='';status.textContent='';update()}
+    else if(e.key==='Enter'&&!unlockButton.disabled)unlockButton.click();
+  });
+  update();
+</script>
+</body>
+</html>
