@@ -30,6 +30,7 @@
     .unlock:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}.unlock:not(:disabled):active{transform:translateY(2px);box-shadow:0 2px 0 #684a25}
     .status{min-height:25px;margin:13px 0 0;color:#ffb6a7;font:14px Arial,sans-serif}
     .open{display:none;animation:appear .5s ease}
+    [hidden]{display:none!important}
     .open .stamp{font-size:48px;margin:10px}
     .letter{background:#f3e7cb;color:#273042;border:2px solid #b79156;border-radius:6px;padding:24px 19px;margin:16px 0;box-shadow:inset 0 0 25px #caa9766b;text-align:left}
     .letter h3{text-align:center;font-size:22px;margin:0 0 17px;color:#594224}
@@ -49,8 +50,8 @@
     <div class="rule"></div>
 
     <section id="locked" aria-label="Titkos számzár">
-      <p><strong>2026. december 10.</strong></p>
-      <p class="sub">A nyomozati aktákban rejlő négyjegyű kód nyitja ezt a zárat.</p>
+      <p><strong>007. ügy – titkos nyomozói terminál</strong></p>
+      <p class="sub">A felderített négyjegyű kód nyitja meg a hozzá tartozó bizalmas feljegyzést.</p>
       <div class="display" aria-label="Beírt kód">
         <div class="digit">–</div><div class="digit">–</div><div class="digit">–</div><div class="digit">–</div>
       </div>
@@ -67,7 +68,7 @@
     <section id="opened" class="open" aria-label="Feloldott üzenet">
       <div class="stamp" aria-hidden="true">🔓</div>
       <h2>A ZÁR KINYÍLT!</h2>
-      <div class="letter">
+      <div class="letter" id="letter10">
         <h3>007. ÜGY – BIZALMAS FELJEGYZÉS</h3>
         <p><strong>Feladó:</strong> Nagyszakállú Manó<br><strong>Minősítés:</strong> KIZÁRÓLAG A KÉT KIJELÖLT NYOMOZÓNAK</p>
         <p>Kedves Bence és Ati!</p>
@@ -91,6 +92,18 @@
         <p class="signature">Nagyszakállú Manó</p>
         <p><em>Bizalmas nyomozói megjegyzés: A feljegyzés nem bizonyíték, hanem egy vizsgálandó feltételezés.</em></p>
       </div>
+      <div class="letter" id="letter12" hidden>
+        <h3>007. ÜGY – TITKOS ÚTBAIGAZÍTÁS</h3>
+        <p><strong>Feladó:</strong> Nagyszakállú Manó<br><strong>Minősítés:</strong> CSAK A KIJELÖLT NYOMOZÓNAK</p>
+        <p>A négy szó megadta a kódot. Ám a mai bizonyítékokat még nem kaptad kézhez!</p>
+        <p><em>Hol cipők sorakoznak indulásra készen,<br>
+        ne a padon, s ne a kabátok között nézz széjjel.<br>
+        Cipők alatt és cipők felett<br>
+        két keskeny fiók titkot rejteget.<br>
+        Húzd ki őket, s ha neved látod rajta,<br>
+        a mai nyomozás új lapja vár ott ma!</em></p>
+        <p class="signature">Nagyszakállú Manó</p>
+      </div>
     </section>
     <div class="rule"></div>
     <p class="footer">007. ügy · Kizárólag kijelölt nyomozóknak</p>
@@ -98,7 +111,7 @@
 <script>
   // Játékos számzár. A kód a weboldal forrásában megtekinthető;
   // ez nem valódi titkosítás vagy hozzáférés-védelem.
-  const secret = '3213';
+  const messages = {'3213':'letter10','4682':'letter12','8246':'letter12'};
   let entered = '';
   const slots = [...document.querySelectorAll('.digit')];
   const status = document.getElementById('status');
@@ -112,7 +125,7 @@
   document.getElementById('clear').addEventListener('click',()=>{entered='';status.textContent='';update()});
   document.getElementById('back').addEventListener('click',()=>{entered=entered.slice(0,-1);status.textContent='';update()});
   unlockButton.addEventListener('click',()=>{
-    if(entered === secret){document.getElementById('locked').hidden=true;document.getElementById('opened').style.display='block';}
+    if(messages[entered]){document.getElementById('letter10').hidden=messages[entered]!=='letter10';document.getElementById('letter12').hidden=messages[entered]!=='letter12';document.getElementById('locked').hidden=true;document.getElementById('opened').style.display='block';}
     else{entered='';status.textContent='A kód hibás. A zár továbbra is zárva marad!';update()}
   });
   document.addEventListener('keydown',e=>{
